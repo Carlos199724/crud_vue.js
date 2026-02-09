@@ -172,4 +172,78 @@ onMounted(() => {
 .btn-delete:hover {
   background-color: #b91c1c;
 }
+
+/* Responsive*/
+/* tablet*/
+@media (max-width: 1024px) {
+  .table-container {
+    padding: 16px;
+  }
+
+  .styled-table th,
+  .styled-table td {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}
+
+/* Móvil*/
+@media (max-width: 768px) {
+  .table-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .styled-table {
+    border: 0;
+  }
+
+  .styled-table thead {
+    display: none;
+  }
+
+  .styled-table tbody tr {
+    display: block;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    padding: 12px;
+  }
+
+  .styled-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f1f1;
+    font-size: 13px;
+  }
+
+  .styled-table td:last-child {
+    border-bottom: none;
+  }
+  .styled-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #6b7280;
+  }
+
+  .actions {
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 </style>

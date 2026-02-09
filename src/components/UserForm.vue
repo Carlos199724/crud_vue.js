@@ -9,7 +9,6 @@ const props = defineProps({
   }
 })
 
-/* 🔔 Ahora emitimos más eventos */
 const emit = defineEmits(['close', 'created', 'updated'])
 
 const userStore = useUserStore()
@@ -22,7 +21,6 @@ const form = reactive({
   phone: ''
 })
 
-/* Cargar datos al editar o limpiar al crear */
 watch(
   () => props.user,
   (newUser) => {
@@ -49,10 +47,10 @@ const save = () => {
 
   if (form.id) {
     userStore.updateUser({ ...form })
-    emit('updated') // ✅ avisa que se actualizó
+    emit('updated')
   } else {
     userStore.addUser({ ...form })
-    emit('created') // ✅ avisa que se creó
+    emit('created')
   }
 
   emit('close')
@@ -82,9 +80,15 @@ const save = () => {
 
     <div class="field">
       <label>Teléfono</label>
-      <input v-model="form.phone" type="text" required />
+      <input
+      v-model="form.phone"
+      type="tel"
+      inputmode="tel"
+      pattern="[0-9+-]*"
+      @input="form.phone = form.phone.replace(/[^0-9+-]/g, '')"
+      required
+      />
     </div>
-
     <div class="actions">
       <button type="button" class="btn cancel" @click="emit('close')">
         Cancelar
